@@ -1,0 +1,27 @@
+/* pacifico-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Pacifico';
+  font-style: normal;
+  font-weight: 400;
+  src: url(./assets/fonts/pacifico-v23-latin-regular.woff2) format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+body {
+    background-color: #FFFBF2;
+    font-family: 'Pacifico';
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #D6394A;
+    text-decoration: none;
+}
+
+.logo span {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    line-height: 1;
+}
