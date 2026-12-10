@@ -8,11 +8,59 @@
     src: url(./assets/fonts/pacifico-v23-latin-regular.woff2) format('woff2');
     /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
+/* nunito-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./assets./fonts/nunito-v32-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* nunito-600 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  src: url('./assets./fonts/nunito-v32-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* nunito-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./assets./fonts/nunito-v32-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* nunito-700italic - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 700;
+  src: url('./assets./fonts/nunito-v32-latin-700italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* nunito-800 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  src: url('./assets./fonts/nunito-v32-latin-800.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* nunito-800italic - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 800;
+  src: url('./assets./fonts/nunito-v32-latin-800italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
 
 body {
     margin: 0;
     background-color: #FFFBF2;
-    font-family: 'Pacifico', cursive;
+   
 }
 
 .navbar {
@@ -20,6 +68,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 16px 32px;
+    background-color: white;
 }
 
 .logo {
@@ -35,7 +84,8 @@ body {
 }
 
 .cam-logo {
-    width: 30px;
+    width: 24px;
+    height: 24px;
 }
 
 .nav-icons {
@@ -59,4 +109,118 @@ body {
 .icon-btn:hover {
     background-color: rgba(214, 57, 74, 0.1);
     transform: scale(1.1);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;   
+}
+
+.profil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px 48px;
+    padding-bottom: 36px;
+}
+
+.avatar {
+    height: 136px;
+    width: 136px;
+    border-radius: 50%;
+    background-color: #FFC93C;
+    border: 5px solid #FFFFFF;
+    box-shadow: 0 0 0 3px #D6394A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar span {
+    font-family: 'Pacifico', cursive;
+    font-size: 60px;
+    line-height: 1;
+    color: #6B3E00;
+}
+
+/* ---------- Infospalte ---------- */
+.profile-info {
+  flex: 1 1 320px;          /* wächst mit, ist aber mindestens ca. 320px breit */
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                /* Abstand zwischen den drei Zeilen */
+}
+
+/* Zeile 1: Name + Button */
+.profile-head {
+  display: flex;
+  flex-wrap: wrap;          /* Button rutscht auf dem Handy unter den Namen */
+  align-items: center;
+  gap: 12px 16px;
+  font-family: 'Nunito';
+}
+
+.profile-head h1 {
+  margin: 0;                /* h1 hat von sich aus einen großen Abstand */
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 18px;
+  border-radius: 999px;     /* Pillenform */
+  background-color: #D6394A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Zeile 2: Statistik */
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 16px;
+}
+
+.profile-stats strong {
+  font-weight: 800;
+}
+
+/* Zeile 3: Bio */
+.profile-bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #6B5E57;
+}
+
+/* ---------- Reiter "FOTOS" ---------- */
+.tabs {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #EADBC5;
+  margin-bottom: 24px;
+}
+
+.tab-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 3px solid #D6394A;
+  margin-top: -2px;         /* schiebt die rote Linie auf die graue Linie */
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;   /* die weit auseinanderstehenden Buchstaben */
+  color: #3E322C;
 }
