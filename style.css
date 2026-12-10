@@ -1,15 +1,25 @@
 /* pacifico-regular - latin */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-  font-family: 'Pacifico';
-  font-style: normal;
-  font-weight: 400;
-  src: url(./assets/fonts/pacifico-v23-latin-regular.woff2) format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Pacifico';
+    font-style: normal;
+    font-weight: 400;
+    src: url(./assets/fonts/pacifico-v23-latin-regular.woff2) format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 body {
+    margin: 0;
     background-color: #FFFBF2;
-    font-family: 'Pacifico';
+    font-family: 'Pacifico', cursive;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
 }
 
 .logo {
@@ -17,11 +27,36 @@ body {
     align-items: center;
     gap: 10px;
     color: #D6394A;
-    text-decoration: none;
 }
 
 .logo span {
-    font-family: 'Pacifico', cursive;
     font-size: 28px;
     line-height: 1;
+}
+
+.cam-logo {
+    width: 30px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn {
+    display: inline-flex;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.icon-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.icon-btn:hover {
+    background-color: rgba(214, 57, 74, 0.1);
+    transform: scale(1.1);
 }
