@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fotogram</title>
     <link rel="stylesheet" href="style.css">
-
-
+    <link rel="shortcut icon" href="assets/svg/favicon.svg" type="image/x-icon">
+    <link rel="stylesheet" href="fonts.css">
 </head>
 
-<body>
+<body onload="renderGallery()">
     <header>
         <nav class="navbar">
             <div class="logo">
@@ -41,7 +41,7 @@
             <div class="profile-info">
                 <div class="profile-head">
                     <h1>Vanessa</h1>
-                    <a href="#" class="btn-edit">Profil bearbeiten</a>
+                    <a href="index.html " class="btn-edit">Profil bearbeiten</a>
                 </div>
 
                 <div class="profile-stats">
@@ -53,13 +53,38 @@
                 <p class="profile-bio">Vanessa - Lenny - schaut euch meine Reisen an</p>
             </div>
         </section>
+        <div class="tabs">
+            <span class="tab-active">
+                <img src="./assets/svg/grid.svg" alt="" class="tab-icon">
+                FOTOS
+            </span>
+        </div>
+        <div id="gallery" class="gallery"></div>
 
-    
-
-    
     </main>
 
-    <script src="./script.js"></script>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <img src="./assets/svg/camera-icon.svg" alt="" class="cam-logo">
+        <span>Fotogram</span>
+      </a>
+      <p>Meine Reisen in Bildern – ein Projekt der Developer Akademie.</p>
+    </div>
+
+    <nav class="footer-links">
+      <a href="#">Nach oben</a>
+      <a href="./impressum.html">Impressum</a>
+      <a href="./datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+
+  <p class="footer-copy">© 2026 Vanessa Renner</p>
+</footer>
+
+
 </body>
+<script src="./script.js"></script>
 
 </html>
