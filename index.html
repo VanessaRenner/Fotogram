@@ -4,66 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fotogram</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Fotogram – Vanessas Reisen in Bildern</title>
     <link rel="icon" href="./assets/svg/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="./fonts.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
-<body onload="renderGallery()">
+<body onload="init()">
+
+    <!-- Kopfzeile mit Logo und Navigation -->
     <header class="site-header">
-        <nav class="navbar">
-            <div class="logo">
-                <img class="cam-logo" src="./assets/svg/camera-icon.svg" alt="Kamera Symbol">
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="./index.html" class="logo">
+                <img class="cam-logo" src="./assets/svg/camera-icon.svg" alt="">
                 <span>Fotogram</span>
-            </div>
-            <div class="nav-icons">
-                <a href="index.html" class="icon-btn" aria-label="Startseite">
-                    <img src="./assets/svg/home-icon.svg" alt="">
-                </a>
-                <a href="#" class="icon-btn" aria-label="Favoriten">
-                    <img src="./assets/svg/heart-icon.svg" alt="">
-                </a>
-                <a href="#" class="icon-btn" aria-label="Mein Profil">
-                    <img src="./assets/svg/profile-icon.svg" alt="">
-                </a>
-            </div>
+            </a>
+
+            <button id="burgerButton" class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen"
+                aria-expanded="false" aria-controls="navIcons">
+                <img src="./assets/svg/burger.svg" alt="">
+            </button>
+
+            <ul id="navIcons" class="nav-icons">
+                <li>
+                    <a href="./index.html" class="icon-btn">
+                        <img src="./assets/svg/home-icon.svg" alt="">
+                        <span class="nav-label">Startseite</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="icon-btn">
+                        <img src="./assets/svg/heart-icon.svg" alt="">
+                        <span class="nav-label">Meine Favoriten</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="icon-btn">
+                        <img src="./assets/svg/profile-icon.svg" alt="">
+                        <span class="nav-label">Mein Profil</span>
+                    </a>
+                </li>
+            </ul>
         </nav>
     </header>
 
     <main>
 
-        <section class="profile">
-            <div class="avatar">
+        <!-- Profil -->
+        <section class="profile" aria-label="Profil">
+            <div class="avatar" aria-hidden="true">
                 <span>V</span>
             </div>
 
             <div class="profile-info">
                 <div class="profile-head">
                     <h1>Vanessa</h1>
-                    <a href="index.html " class="btn-edit">Profil bearbeiten</a>
+                    <a href="./index.html" class="btn-edit">Profil bearbeiten</a>
                 </div>
 
-                <div class="profile-stats">
+                <p class="profile-stats">
                     <span><strong>12</strong> Fotos</span>
                     <span><strong>240</strong> Follower</span>
                     <span><strong>916</strong> folge ich</span>
-                </div>
+                </p>
 
                 <p class="profile-bio">Vanessa - Lenny - schaut euch meine Reisen an</p>
             </div>
         </section>
-        <div class="tabs">
-            <span class="tab-active">
-                <img src="./assets/svg/grid.svg" alt="" class="tab-icon">
-                FOTOS
-            </span>
-        </div>
-        <div id="gallery" class="gallery"></div>
+
+        <!-- Fotogalerie -->
+        <section class="photos" aria-labelledby="photosTitle">
+            <div class="tabs">
+                <h2 id="photosTitle" class="tab-active">
+                    <img src="./assets/svg/grid.svg" alt="" class="tab-icon">
+                    Fotos
+                </h2>
+            </div>
+
+            <div id="gallery" class="gallery"></div>
+        </section>
 
     </main>
 
-    <footer class="footer">
+    <!-- Fußzeile -->
+    <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="#" class="logo">
@@ -73,40 +97,46 @@
                 <p>Meine Reisen in Bildern – ein Projekt der Developer Akademie.</p>
             </div>
 
-            <nav class="footer-links">
-                <a href="#">Nach oben</a>
-                <a href="./impressum.html">Impressum</a>
-                <a href="./datenschutz.html">Datenschutz</a>
+            <nav aria-label="Footer-Navigation">
+                <ul class="footer-links">
+                    <li><a href="#">Nach oben</a></li>
+                    <li><a href="./impressum.html">Impressum</a></li>
+                    <li><a href="./datenschutz.html">Datenschutz</a></li>
+                </ul>
             </nav>
         </div>
-  <p class="footer-copy">© 2026 Vanessa Renner</p>
-</footer>
 
-<dialog id="photoDialog" class="photo-dialog" onclick="closeOnBackdrop(event)">
-  <div class="dialog-card">
-    <header>
-      <h2 id="dialogTitle"></h2>
-      <button class="btn-close" onclick="closeDialog()" aria-label="Dialog schließen">
-        <img src="./assets/svg/close.svg" alt="">
-      </button>
-    </header>
-
-    <section>
-      <img id="dialogImage" src="" alt="">
-    </section>
-
-    <footer>
-      <button class="btn-arrow" onclick="previousPhoto()" aria-label="Vorheriges Foto">
-        <img src="./assets/svg/arrow-left.svg" alt="">
-      </button>
-      <span id="dialogCounter"></span>
-      <button class="btn-arrow" onclick="nextPhoto()" aria-label="Nächstes Foto">
-        <img src="./assets/svg/arrow-right.svg" alt="">
-      </button>
+        <p class="footer-copy">© 2026 Vanessa Renner</p>
     </footer>
-  </div>
-</dialog>
 
-<script src="./script.js"></script>
+    <!-- Dialog für die Großansicht -->
+    <dialog id="photoDialog" class="photo-dialog" aria-labelledby="dialogTitle" onclick="closeOnBackdrop(event)">
+        <article class="dialog-card">
+            <header>
+                <h2 id="dialogTitle"></h2>
+                <button class="btn-close" onclick="closeDialog()" aria-label="Dialog schließen">
+                    <img src="./assets/svg/close.svg" alt="">
+                </button>
+            </header>
+
+            <figure>
+                <img id="dialogImage" src="" alt="">
+            </figure>
+
+            <footer>
+                <button class="btn-arrow" onclick="previousPhoto()" aria-label="Vorheriges Foto">
+                    <img src="./assets/svg/arrow-left.svg" alt="">
+                </button>
+                <span id="dialogCounter"></span>
+                <button class="btn-arrow" onclick="nextPhoto()" aria-label="Nächstes Foto">
+                    <img src="./assets/svg/arrow-right.svg" alt="">
+                </button>
+            </footer>
+        </article>
+    </dialog>
+
+    <script src="./templates.js"></script>
+    <script src="./script.js"></script>
 </body>
+
 </html>

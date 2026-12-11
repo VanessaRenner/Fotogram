@@ -1,75 +1,127 @@
-let photos = [
-    {src: './assets/pictures/12Pic/Akropolis-12 Kopie.JPG', title: 'Akropolis'},
-    {src: './assets/pictures/12Pic/dji_fly_20250205_140422_495_1738918918689_photo.JPG', title: 'Einblick von oben'},
-    {src: './assets/pictures/12Pic/dji_fly_20250209_091954_525_1739085672394_photo.JPG', title: 'Meteora'},
-    {src: './assets/pictures/12Pic/Monemvasia-13.JPG', title: 'Katze am Sonnen'},
-    {src: './assets/pictures/12Pic/Monemvasia-14.JPG', title: 'Monemvasia'}, 
-    {src: './assets/pictures/12Pic/Monemvasia-15.JPG', title: 'Monemvasia Gebäude'},
-    {src: './assets/pictures/12Pic/Saturnia.JPG', title: 'Saturnia Quellen'},
-    {src: './assets/pictures/12Pic/Sonnenuntergang-181 2.JPG', title: 'Mani Beach'},
-    {src: './assets/pictures/12Pic/Sonnenuntergang-47.JPG', title: 'Budapest'},
-    {src: './assets/pictures/12Pic/Sonnenuntergang-49.JPG', title: 'Budapest Brücke'},
-    {src: './assets/pictures/12Pic/Sonnenuntergang-79.JPG', title: 'Van am Elia Beach'},
-    {src: './assets/pictures/12Pic/Wüsten Landschaft.JPG', title: 'Tabernas Wüste'},
+const IMAGE_PATH = './assets/pictures/';
+const FIRST_INDEX = 0;
+const PHOTOS = [
+  { file: 'akropolis.jpg', title: 'Akropolis' },
+  { file: 'einblick-von-oben.jpg', title: 'Voidokiloa Strand' },
+  { file: 'meteora.jpg', title: 'Meteora' },
+  { file: 'katze-beim-sonnen.jpg', title: 'Katze beim Sonnen' },
+  { file: 'monemvasia.jpg', title: 'Monemvasia' },
+  { file: 'monemvasia-gebaeude.jpg', title: 'Monemvasia Gebäude' },
+  { file: 'saturnia-quellen.jpg', title: 'Saturnia Quellen' },
+  { file: 'mani-beach.jpg', title: 'Mani Beach' },
+  { file: 'budapest.jpg', title: 'Budapest' },
+  { file: 'budapest-bruecke.jpg', title: 'Kettenbrücke in Budapest' },
+  { file: 'van-am-elia-beach.jpg', title: 'Van am Elia Beach' },
+  { file: 'tabernas-wueste.jpg', title: 'Tabernas Wüste' },
 ];
 
+let currentIndex = FIRST_INDEX;
 
+/**
+ * Startet die Seite, sobald sie geladen ist.
+ */
+function init() {
+  renderGallery();
+}
+
+/**
+ * Schreibt alle Fotos als Kacheln in die Galerie.
+ */
 function renderGallery() {
-  let gallery = document.getElementById('gallery');
-  gallery.innerHTML = '';                      // erst leeren
-
-  for (let i = 0; i < photos.length; i++) {
-    gallery.innerHTML += getTileTemplate(i);   // eine Kachel pro Foto anhängen
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '';
+  for (let i = 0; i < PHOTOS.length; i++) {
+    gallery.innerHTML += getTileTemplate(i);
   }
 }
 
-function getTileTemplate(i) {
-  return `
-    <button class="tile" onclick="openDialog(${i})">
-      <img src="${photos[i].src}" alt="${photos[i].title}">
-      <span>${photos[i].title}</span>
-    </button>
-  `;
+/**
+ * Gibt den vollständigen Bildpfad eines Fotos zurück.
+ * @param {number} index - Position des Fotos im Array PHOTOS
+ * @returns {string} Pfad zur Bilddatei
+ */
+function getPhotoSrc(index) {
+  return IMAGE_PATH + PHOTOS[index].file;
 }
 
-let currentIndex = 0;   
-
+/**
+ * Öffnet den Dialog mit dem angeklickten Foto.
+ * @param {number} index - Position des Fotos im Array PHOTOS
+ */
 function openDialog(index) {
   currentIndex = index;
   showPhoto();
   document.getElementById('photoDialog').showModal();
 }
 
+/**
+ * Schließt den Dialog.
+ */
 function closeDialog() {
   document.getElementById('photoDialog').close();
 }
 
+/**
+ * Zeigt das aktuelle Foto mit Titel und Zähler im Dialog an.
+ */
 function showPhoto() {
-  let photo = photos[currentIndex];
-  document.getElementById('dialogImage').src = photo.src;
-  document.getElementById('dialogImage').alt = photo.title;
-  document.getElementById('dialogTitle').innerHTML = photo.title;
-  document.getElementById('dialogCounter').innerHTML = `${currentIndex + 1} / ${photos.length}`;
+  const photo = PHOTOS[currentIndex];
+  const image = document.getElementById('dialogImage');
+  image.src = getPhotoSrc(currentIndex);
+  image.alt = photo.title;
+  document.getElementById('dialogTitle').textContent = photo.title;
+  document.getElementById('dialogCounter').textContent = getCounterText();
 }
 
+/**
+ * Gibt den Zähler-Text zurück, zum Beispiel "3 / 12".
+ * @returns {string} Position des Fotos und Gesamtanzahl
+ */
+function getCounterText() {
+  const photoNumber = currentIndex + 1;
+  return `${photoNumber} / ${PHOTOS.length}`;
+}
+
+/**
+ * Zeigt das nächste Foto an. Nach dem letzten geht es wieder zum ersten.
+ */
 function nextPhoto() {
   currentIndex++;
-  if (currentIndex >= photos.length) {
-    currentIndex = 0;                    
+  const isAfterLastPhoto = currentIndex >= PHOTOS.length;
+  if (isAfterLastPhoto) {
+    currentIndex = FIRST_INDEX;
   }
   showPhoto();
 }
 
+/**
+ * Zeigt das vorherige Foto an. Vor dem ersten geht es zum letzten.
+ */
 function previousPhoto() {
   currentIndex--;
-  if (currentIndex < 0) {
-    currentIndex = photos.length - 1;    
+  const isBeforeFirstPhoto = currentIndex < FIRST_INDEX;
+  if (isBeforeFirstPhoto) {
+    currentIndex = PHOTOS.length - 1;
   }
   showPhoto();
 }
 
+/**
+ * Schließt den Dialog, wenn auf den dunklen Hintergrund geklickt wurde.
+ * @param {MouseEvent} event - Das Klick-Ereignis
+ */
 function closeOnBackdrop(event) {
-  if (event.target.id === 'photoDialog') {
+  const isBackdropClick = event.target.id === 'photoDialog';
+  if (isBackdropClick) {
     closeDialog();
   }
+}
+
+/**
+ * Öffnet oder schließt das Burger-Menü auf kleinen Bildschirmen.
+ */
+function toggleMenu() {
+  const menu = document.getElementById('navIcons');
+  const isOpen = menu.classList.toggle('open');
+  document.getElementById('burgerButton').setAttribute('aria-expanded', isOpen);
 }
