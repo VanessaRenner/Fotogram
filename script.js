@@ -1,4 +1,4 @@
-const IMAGE_PATH = './assets/pictures/';
+const IMAGE_PATH = './assets/pictures/12Pic/';
 const FIRST_INDEX = 0;
 const PHOTOS = [
   { file: 'akropolis.jpg', title: 'Akropolis' },
@@ -17,16 +17,11 @@ const PHOTOS = [
 
 let currentIndex = FIRST_INDEX;
 
-/**
- * Startet die Seite, sobald sie geladen ist.
- */
 function init() {
   renderGallery();
 }
 
-/**
- * Schreibt alle Fotos als Kacheln in die Galerie.
- */
+
 function renderGallery() {
   const gallery = document.getElementById('gallery');
   gallery.innerHTML = '';
@@ -35,35 +30,22 @@ function renderGallery() {
   }
 }
 
-/**
- * Gibt den vollständigen Bildpfad eines Fotos zurück.
- * @param {number} index - Position des Fotos im Array PHOTOS
- * @returns {string} Pfad zur Bilddatei
- */
+
 function getPhotoSrc(index) {
   return IMAGE_PATH + PHOTOS[index].file;
 }
 
-/**
- * Öffnet den Dialog mit dem angeklickten Foto.
- * @param {number} index - Position des Fotos im Array PHOTOS
- */
+
 function openDialog(index) {
   currentIndex = index;
   showPhoto();
   document.getElementById('photoDialog').showModal();
 }
 
-/**
- * Schließt den Dialog.
- */
 function closeDialog() {
   document.getElementById('photoDialog').close();
 }
 
-/**
- * Zeigt das aktuelle Foto mit Titel und Zähler im Dialog an.
- */
 function showPhoto() {
   const photo = PHOTOS[currentIndex];
   const image = document.getElementById('dialogImage');
@@ -73,18 +55,11 @@ function showPhoto() {
   document.getElementById('dialogCounter').textContent = getCounterText();
 }
 
-/**
- * Gibt den Zähler-Text zurück, zum Beispiel "3 / 12".
- * @returns {string} Position des Fotos und Gesamtanzahl
- */
 function getCounterText() {
   const photoNumber = currentIndex + 1;
   return `${photoNumber} / ${PHOTOS.length}`;
 }
 
-/**
- * Zeigt das nächste Foto an. Nach dem letzten geht es wieder zum ersten.
- */
 function nextPhoto() {
   currentIndex++;
   const isAfterLastPhoto = currentIndex >= PHOTOS.length;
@@ -94,9 +69,6 @@ function nextPhoto() {
   showPhoto();
 }
 
-/**
- * Zeigt das vorherige Foto an. Vor dem ersten geht es zum letzten.
- */
 function previousPhoto() {
   currentIndex--;
   const isBeforeFirstPhoto = currentIndex < FIRST_INDEX;
@@ -106,10 +78,6 @@ function previousPhoto() {
   showPhoto();
 }
 
-/**
- * Schließt den Dialog, wenn auf den dunklen Hintergrund geklickt wurde.
- * @param {MouseEvent} event - Das Klick-Ereignis
- */
 function closeOnBackdrop(event) {
   const isBackdropClick = event.target.id === 'photoDialog';
   if (isBackdropClick) {
@@ -117,9 +85,6 @@ function closeOnBackdrop(event) {
   }
 }
 
-/**
- * Öffnet oder schließt das Burger-Menü auf kleinen Bildschirmen.
- */
 function toggleMenu() {
   const menu = document.getElementById('navIcons');
   const isOpen = menu.classList.toggle('open');

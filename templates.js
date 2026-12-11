@@ -1,8 +1,4 @@
-/**
- * Gibt das HTML für eine Foto-Kachel in der Galerie zurück.
- * @param {number} index - Position des Fotos im Array PHOTOS
- * @returns {string} HTML der Kachel
- */
+
 function getTileTemplate(index) {
   const photo = PHOTOS[index];
   return `
