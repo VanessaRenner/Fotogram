@@ -31,3 +31,45 @@ function getTileTemplate(i) {
     </button>
   `;
 }
+
+let currentIndex = 0;   
+
+function openDialog(index) {
+  currentIndex = index;
+  showPhoto();
+  document.getElementById('photoDialog').showModal();
+}
+
+function closeDialog() {
+  document.getElementById('photoDialog').close();
+}
+
+function showPhoto() {
+  let photo = photos[currentIndex];
+  document.getElementById('dialogImage').src = photo.src;
+  document.getElementById('dialogImage').alt = photo.title;
+  document.getElementById('dialogTitle').innerHTML = photo.title;
+  document.getElementById('dialogCounter').innerHTML = `${currentIndex + 1} / ${photos.length}`;
+}
+
+function nextPhoto() {
+  currentIndex++;
+  if (currentIndex >= photos.length) {
+    currentIndex = 0;                    
+  }
+  showPhoto();
+}
+
+function previousPhoto() {
+  currentIndex--;
+  if (currentIndex < 0) {
+    currentIndex = photos.length - 1;    
+  }
+  showPhoto();
+}
+
+function closeOnBackdrop(event) {
+  if (event.target.id === 'photoDialog') {
+    closeDialog();
+  }
+}

@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fotogram</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="assets/svg/favicon.svg" type="image/x-icon">
+    <link rel="icon" href="./assets/svg/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="fonts.css">
 </head>
 
 <body onload="renderGallery()">
-    <header>
+    <header class="site-header">
         <nav class="navbar">
             <div class="logo">
                 <img class="cam-logo" src="./assets/svg/camera-icon.svg" alt="Kamera Symbol">
@@ -63,28 +63,50 @@
 
     </main>
 
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-brand">
-      <a href="#" class="logo">
-        <img src="./assets/svg/camera-icon.svg" alt="" class="cam-logo">
-        <span>Fotogram</span>
-      </a>
-      <p>Meine Reisen in Bildern – ein Projekt der Developer Akademie.</p>
-    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="./assets/svg/camera-icon.svg" alt="" class="cam-logo">
+                    <span>Fotogram</span>
+                </a>
+                <p>Meine Reisen in Bildern – ein Projekt der Developer Akademie.</p>
+            </div>
 
-    <nav class="footer-links">
-      <a href="#">Nach oben</a>
-      <a href="./impressum.html">Impressum</a>
-      <a href="./datenschutz.html">Datenschutz</a>
-    </nav>
-  </div>
-
+            <nav class="footer-links">
+                <a href="#">Nach oben</a>
+                <a href="./impressum.html">Impressum</a>
+                <a href="./datenschutz.html">Datenschutz</a>
+            </nav>
+        </div>
   <p class="footer-copy">© 2026 Vanessa Renner</p>
 </footer>
 
+<dialog id="photoDialog" class="photo-dialog" onclick="closeOnBackdrop(event)">
+  <div class="dialog-card">
+    <header>
+      <h2 id="dialogTitle"></h2>
+      <button class="btn-close" onclick="closeDialog()" aria-label="Dialog schließen">
+        <img src="./assets/svg/close.svg" alt="">
+      </button>
+    </header>
 
-</body>
+    <section>
+      <img id="dialogImage" src="" alt="">
+    </section>
+
+    <footer>
+      <button class="btn-arrow" onclick="previousPhoto()" aria-label="Vorheriges Foto">
+        <img src="./assets/svg/arrow-left.svg" alt="">
+      </button>
+      <span id="dialogCounter"></span>
+      <button class="btn-arrow" onclick="nextPhoto()" aria-label="Nächstes Foto">
+        <img src="./assets/svg/arrow-right.svg" alt="">
+      </button>
+    </footer>
+  </div>
+</dialog>
+
 <script src="./script.js"></script>
-
+</body>
 </html>

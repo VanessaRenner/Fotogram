@@ -17,6 +17,7 @@ body {
     align-items: center;
     gap: 10px;
     color: #D6394A;
+    text-decoration: none;
 }
 
 .logo span {
@@ -226,7 +227,7 @@ main {
 .footer {
   margin-top: 48px;
   background-color: #FFFFFF;
-  border-top: 1px solid #F1E6D6;     /* gleiche Linie wie unter dem Header */
+  border-top: 1px solid #F1E6D6;    
 }
 
 .footer-content {
@@ -234,7 +235,7 @@ main {
   margin: 0 auto;
   padding: 32px 24px;
   display: flex;
-  flex-wrap: wrap;                   /* auf dem Handy untereinander */
+  flex-wrap: wrap;                   
   justify-content: space-between;
   align-items: center;
   gap: 24px;
@@ -271,4 +272,98 @@ main {
   text-align: center;
   font-size: 13px;
   color: #6B5E57;
+}
+
+.photo-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  width: calc(100% - 32px);
+  max-width: 560px;
+}
+
+.photo-dialog::backdrop {
+  background-color: rgba(46, 30, 20, 0.62);
+  animation: fade 250ms ease-out;
+}
+
+.dialog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 14px 18px;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(30, 15, 5, 0.35);
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+.photo-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.photo-dialog h2 {
+  margin: 0;
+  padding-left: 4px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.photo-dialog section img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo-dialog footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #6B5E57;
+}
+
+
+.btn-close,
+.btn-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.btn-close {
+  width: 44px;
+  height: 44px;
+  background-color: #FFF1D6;
+}
+
+.btn-arrow {
+  width: 52px;
+  height: 52px;
+  background-color: #D6394A;
+  transition: transform 0.15s ease;
+}
+
+.btn-arrow:hover {
+  transform: scale(1.08);
+}
+
+/* Animationen */
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85) translateY(16px); }
+  to   { opacity: 1; transform: none; }
 }
